@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Repuestos LMGV — Autopartes | San Antonio de los Altos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #dc2626;
+    --red-dark: #b91c1c;
+    --dark: #111827;
+    --slate: #374151;
+    --muted: #6b7280;
+    --light: #f8fafc;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--dark);
+    background: #fff;
+    line-height: 1.55;
+  }
+  .demo-bar {
+    background: #111827;
+    color: #e5e7eb;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 12.5px;
+  }
+  .demo-bar a { color: #fbbf24; font-weight: 700; text-decoration: none; }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+  .brand span { color: var(--red); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--red);
+    color: #fff !important;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background .15s, transform .15s;
+  }
+  .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  .hero {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 65%, #371515 100%);
+    color: #fff;
+    padding: 58px 20px 64px;
+  }
+  .hero-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(220, 38, 38, 0.22);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    color: #fecaca;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+  .hero p { color: #d1d5db; font-size: 15.5px; margin-bottom: 22px; }
+  .meta-list { font-size: 13.5px; color: #cbd5e1; display: grid; gap: 8px; }
+  .meta-list strong { color: #fff; }
+
+  .quote-card {
+    background: #fff;
+    color: var(--dark);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 22px 45px rgba(0,0,0,0.3);
+  }
+  .quote-card h2 { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+  .quote-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+  .brand-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--slate);
+  }
+  .chip.active {
+    background: var(--dark);
+    color: #fff;
+    border-color: var(--dark);
+  }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--red); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  section { padding: 56px 20px; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .sec-title { font-size: 26px; font-weight: 800; text-align: center; margin-bottom: 8px; }
+  .sec-sub { text-align: center; color: var(--muted); font-size: 14.5px; margin-bottom: 32px; }
+
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .cat {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: border-color .15s, transform .15s;
+  }
+  .cat:hover { border-color: var(--red); transform: translateY(-2px); }
+  .cat h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
+  .cat p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .cat span { font-size: 12.5px; font-weight: 700; color: var(--red); }
+
+  footer {
+    background: var(--dark);
+    color: #9ca3af;
+    padding: 32px 20px;
+    text-align: center;
+    font-size: 13px;
+  }
+  @media (max-width: 840px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .row-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  Vista previa interactiva creada para <strong>Total Repuestos LMGV</strong> por Luis Martínez ·
+  <a href="https://wa.me/584241418642?text=Hola%20Luis%2C%20vi%20la%20demo%20web%20de%20Total%20Repuestos%20LMGV%20y%20quiero%20m%C3%A1s%20info" target="_blank">Activar esta web</a>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#">TOTAL REPUESTOS <span>LMGV</span></a>
+    <a href="#cotizador" class="btn">Cotizar Repuesto</a>
+  </div>
+</nav>
+
+<header class="hero" id="cotizador">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">C.C. OPS · San Antonio de los Altos</span>
+      <h1>Repuestos para tu vehículo, cotizados al instante.</h1>
+      <p>
+        Especialistas en <strong>Ford, Hyundai y multimarca</strong>. Envíanos los datos exactos de tu vehículo y te confirmamos disponibilidad y precio directo por WhatsApp.
+      </p>
+      <div class="meta-list">
+        <div><strong>Dirección:</strong> Av. Francisco Salias, C.C. OPS, Nivel 1, Local L-47 (al lado de Movistar).</div>
+        <div><strong>Horario:</strong> Lun – Vie 8:00 a.m. a 5:00 p.m. · Sáb 8:00 a.m. a 1:00 p.m.</div>
+        <div><strong>Teléfonos:</strong> (0416) 700-3272 · (0212) 372-3451 · (0212) 417-9890</div>
+      </div>
+    </div>
+
+    <form class="quote-card" onsubmit="sendQuote(event)">
+      <h2>Cotizador Rápido por WhatsApp</h2>
+      <p class="sub">Llena los datos del carro y te respondemos con precio y disponibilidad.</p>
+
+      <div class="brand-chips" id="brandChips">
+        <button type="button" class="chip active" onclick="pickBrand(this,'Ford')">Ford</button>
+        <button type="button" class="chip" onclick="pickBrand(this,'Hyundai')">Hyundai</button>
+        <button type="button" class="chip" onclick="pickBrand(this,'Chevrolet')">Chevrolet</button>
+        <button type="button" class="chip" onclick="pickBrand(this,'Toyota')">Toyota</button>
+        <button type="button" class="chip" onclick="pickBrand(this,'Kia')">Kia</button>
+        <button type="button" class="chip" onclick="pickBrand(this,'Otra marca')">Otra</button>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="modelo">Modelo</label>
+          <input id="modelo" type="text" placeholder="Ej. Fiesta / Elantra / Tucson" required>
+        </div>
+        <div class="field">
+          <label for="anio">Año y Motor</label>
+          <input id="anio" type="text" placeholder="Ej. 2012 · 1.6L" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="categoria">Categoría</label>
+        <select id="categoria">
+          <option>Frenos (pastillas, discos, cilindros)</option>
+          <option>Motor (pistones, conchas, tensores, correas)</option>
+          <option>Suspensión y Tren Delantero (muñones, mesetas)</option>
+          <option>Filtros, Aceites y Mantenimiento</option>
+          <option>Sistema Eléctrico / Sensores</option>
+          <option>Otro repuesto</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="pieza">¿Qué repuesto necesitas?</label>
+        <input id="pieza" type="text" placeholder="Ej. Juego de pastillas delanteras + filtro de aceite" required>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%; padding:13px; font-size:15px;">
+        Solicitar Precio por WhatsApp
+      </button>
+    </form>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2 class="sec-title">Líneas de Repuestos</h2>
+    <p class="sec-sub">Toca una categoría para precargarla en el cotizador rápido.</p>
+
+    <div class="cats">
+      <div class="cat" onclick="pickCat('Motor (pistones, conchas, tensores, correas)')">
+        <h3>Partes de Motor</h3>
+        <p>Pistones, anillos, conchas de biela, empacaduras, tensores y kits de tiempo.</p>
+        <span>Cotizar ahora →</span>
+      </div>
+      <div class="cat" onclick="pickCat('Suspensión y Tren Delantero (muñones, mesetas)')">
+        <h3>Suspensión y Dirección</h3>
+        <p>Muñones, mesetas, terminales, rotulas, bujes y amortiguadores.</p>
+        <span>Cotizar ahora →</span>
+      </div>
+      <div class="cat" onclick="pickCat('Frenos (pastillas, discos, cilindros)')">
+        <h3>Sistema de Frenos</h3>
+        <p>Pastillas delanteras y traseras, bandas, discos, bombas y ligas.</p>
+        <span>Cotizar ahora →</span>
+      </div>
+      <div class="cat" onclick="pickCat('Filtros, Aceites y Mantenimiento')">
+        <h3>Filtros y Mantenimiento</h3>
+        <p>Filtros de aceite, aire, gasolina, bujías y repuestos de servicio preventivo.</p>
+        <span>Cotizar ahora →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong style="color:#fff;">Total Repuestos LMGV</strong> · C.C. OPS, Nivel 1, Local L-47, San Antonio de los Altos.<br>
+  Demo interactiva creada por Luis Ángel Martínez · (+58) 424-1418642
+</footer>
+
+<script>
+  let selectedBrand = 'Ford';
+  function pickBrand(btn, brand) {
+    selectedBrand = brand;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function pickCat(cat) {
+    document.getElementById('categoria').value = cat;
+    document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('pieza').focus();
+  }
+  function sendQuote(e) {
+    e.preventDefault();
+    const modelo = document.getElementById('modelo').value.trim();
+    const anio = document.getElementById('anio').value.trim();
+    const cat = document.getElementById('categoria').value;
+    const pieza = document.getElementById('pieza').value.trim();
+    const msg = `Hola Total Repuestos LMGV, solicito cotización:%0A%0A• Marca: ${encodeURIComponent(selectedBrand)}%0A• Modelo: ${encodeURIComponent(modelo)}%0A• Año / Motor: ${encodeURIComponent(anio)}%0A• Categoría: ${encodeURIComponent(cat)}%0A• Repuesto: ${encodeURIComponent(pieza)}%0A%0A¿Tienen disponibilidad y precio? ¡Gracias!`;
+    window.open(`https://wa.me/584167003272?text=${msg}`, '_blank');
+  }
+</script>
+</body>
+</html>
