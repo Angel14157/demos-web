@@ -8,16 +8,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0c0d10;
-    --surface: #14161c;
-    --surface-2: #1c1f28;
-    --amber: #f59e0b;
-    --amber-dark: #d97706;
+    --bg: #090a0d;
+    --bg-alt: #0f1117;
+    --surface: #141720;
+    --surface-2: #1b1f2b;
+    --gold: #e8a838;
+    --gold-bright: #f5be58;
+    --gold-soft: rgba(232, 168, 56, 0.14);
     --wa: #22c55e;
     --wa-dark: #16a34a;
     --text: #f8fafc;
     --muted: #9ca3af;
     --border: rgba(255,255,255,0.09);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -27,29 +30,32 @@
     color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
 
   .demo-bar {
-    background: #171923;
+    background: #13151d;
     color: #cbd5e1;
     text-align: center;
     padding: 8px 16px;
     font-size: 12px;
     border-bottom: 1px solid var(--border);
   }
-  .demo-bar a { color: var(--amber); font-weight: 700; text-decoration: none; }
+  .demo-bar a { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .demo-bar a:hover { text-decoration: underline; }
 
   nav {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: rgba(12, 13, 16, 0.9);
-    backdrop-filter: blur(12px);
+    z-index: 60;
+    background: rgba(9, 10, 13, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
   .nav-inner {
-    max-width: 1160px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: 14px 24px;
     display: flex;
@@ -59,13 +65,13 @@
   .brand {
     font-size: 19px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     color: #fff;
     text-decoration: none;
   }
-  .brand span { color: var(--amber); }
+  .brand span { color: var(--gold); }
   .nav-links { display: flex; gap: 24px; align-items: center; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
   .nav-links a:hover { color: #fff; }
 
   .btn {
@@ -73,49 +79,51 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: var(--amber);
-    color: #0c0d10 !important;
+    background: var(--gold);
+    color: #090a0d !important;
     padding: 13px 22px;
-    border-radius: 10px;
+    border-radius: 11px;
     font-weight: 700;
     font-size: 14.5px;
     text-decoration: none;
     border: none;
     cursor: pointer;
-    transition: transform .16s ease, background .16s ease;
+    transition: transform .2s var(--ease), background .2s, box-shadow .2s;
+    box-shadow: 0 10px 26px rgba(232, 168, 56, 0.22);
   }
-  .btn:hover { background: #fbbf24; transform: translateY(-2px); }
-  .btn-wa { background: var(--wa); color: #052e16 !important; }
+  .btn:hover { background: var(--gold-bright); transform: translateY(-2px); }
+  .btn-wa { background: var(--wa); color: #052e16 !important; box-shadow: 0 10px 26px rgba(34, 197, 94, 0.24); }
   .btn-wa:hover { background: #4ade80; }
   .btn-ghost {
-    background: transparent;
+    background: rgba(255,255,255,0.03);
     color: #fff !important;
-    border: 1.5px solid rgba(255,255,255,0.22);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    box-shadow: none;
   }
-  .btn-ghost:hover { border-color: var(--amber); background: rgba(245,158,11,0.08); }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(232,168,56,0.08); }
 
+  /* HERO */
   .hero {
-    min-height: 600px;
+    min-height: 605px;
     display: flex;
     align-items: center;
     background:
-      linear-gradient(90deg, rgba(12,13,16,0.98) 0%, rgba(12,13,16,0.92) 44%, rgba(12,13,16,0.35) 68%, rgba(12,13,16,0.12) 100%),
+      linear-gradient(90deg, rgba(9,10,13,0.98) 0%, rgba(9,10,13,0.92) 44%, rgba(9,10,13,0.34) 68%, rgba(9,10,13,0.1) 100%),
       url('../assets/vangogh-hero.jpg') right center / cover no-repeat;
-    border-bottom: 1px solid var(--border);
   }
   .hero-inner {
-    max-width: 1160px;
+    max-width: 1180px;
     width: 100%;
     margin: 0 auto;
     padding: 68px 24px;
   }
-  .hero-copy { max-width: 540px; }
+  .hero-copy { max-width: 545px; }
   .eyebrow {
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
-    color: var(--amber);
+    color: var(--gold);
     margin-bottom: 14px;
   }
   h1 {
@@ -124,13 +132,13 @@
     letter-spacing: -0.025em;
     margin-bottom: 16px;
   }
-  h1 span { color: var(--amber); }
+  h1 span { color: var(--gold); }
   .hero-lead { color: #cbd5e1; font-size: 16px; margin-bottom: 28px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
   .hero-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 26px;
+    gap: 28px;
     padding-top: 20px;
     border-top: 1px solid var(--border);
     font-size: 13px;
@@ -138,98 +146,273 @@
   }
   .hero-stats strong { display: block; font-size: 17px; color: #fff; }
 
-  section { padding: 74px 24px; }
-  .container { max-width: 1160px; margin: 0 auto; }
-  .sec-kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
-  .sec-title { font-size: clamp(26px, 3.3vw, 38px); line-height: 1.15; margin-bottom: 10px; }
-  .sec-sub { color: var(--muted); font-size: 15px; max-width: 580px; margin-bottom: 36px; }
+  /* KINETIC GOLD-ACCENTED MARQUEE */
+  .marquee-band {
+    background: #11131a;
+    border-top: 1px solid rgba(232,168,56,0.22);
+    border-bottom: 1px solid rgba(232,168,56,0.22);
+    overflow: hidden;
+    padding: 15px 0;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 40px;
+    animation: marqueeScroll 30s linear infinite;
+  }
+  .marquee-band:hover .marquee-track { animation-play-state: paused; }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .marquee-star { color: var(--gold); font-size: 12px; }
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 
+  /* SECTIONS */
+  section { padding: 84px 24px; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .sec-kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .sec-title { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.14; max-width: 600px; letter-spacing: -0.02em; }
+  .sec-sub { color: var(--muted); font-size: 15px; max-width: 440px; }
+
+  /* BENTO SERVICES v3 */
   .bento {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 20px;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 22px;
     margin-bottom: 22px;
   }
   .service-hero {
-    background: linear-gradient(150deg, #1d1a12 0%, #14161c 100%);
-    border: 1.5px solid var(--amber);
-    border-radius: 20px;
-    padding: 32px;
+    background: linear-gradient(155deg, #1d1810 0%, #13161f 75%);
+    border: 1.5px solid rgba(232,168,56,0.55);
+    border-radius: 24px;
+    padding: 36px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     cursor: pointer;
-    transition: transform .18s ease;
+    position: relative;
+    overflow: hidden;
+    transition: transform .26s var(--ease), border-color .26s, box-shadow .26s;
   }
-  .service-hero:hover { transform: translateY(-3px); }
-  .service-hero h3 { font-size: 25px; margin-bottom: 10px; }
-  .service-hero p { color: #d1d5db; font-size: 15px; margin-bottom: 24px; }
+  .service-hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -70px;
+    top: -70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,168,56,0.16) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .service-hero:hover { transform: translateY(-4px); border-color: var(--gold-bright); box-shadow: 0 24px 48px rgba(0,0,0,0.4); }
+
+  .icon-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
   .badge-best {
     display: inline-block;
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 12px;
+    color: var(--gold);
+    margin: 16px 0 8px;
+  }
+  .service-hero h3 { font-size: 26px; margin-bottom: 10px; line-height: 1.18; }
+  .service-hero .lead { color: #d1d5db; font-size: 14.5px; margin-bottom: 22px; max-width: 440px; }
+  .feat-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .feat-list li { display: flex; align-items: center; gap: 10px; }
+  .feat-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
-  .bento-stack { display: grid; gap: 18px; }
+  .bento-stack { display: grid; gap: 22px; }
   .service-card {
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 24px;
+    border-radius: 22px;
+    padding: 28px;
     cursor: pointer;
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 14px;
-    transition: border-color .18s, background .18s, transform .18s;
+    gap: 18px;
+    transition: border-color .22s, background .22s, transform .22s var(--ease);
   }
-  .service-card:hover { border-color: rgba(245,158,11,0.55); transform: translateY(-2px); }
+  .service-card:hover { border-color: rgba(232,168,56,0.55); transform: translateY(-3px); }
   .service-card.selected, .service-hero.selected {
-    box-shadow: 0 0 0 1.5px var(--amber);
-    background: var(--surface-2);
+    box-shadow: 0 0 0 1.5px var(--gold);
+    border-color: var(--gold);
   }
-  .service-card h3 { font-size: 18px; margin-bottom: 5px; }
-  .service-card p { font-size: 13.5px; color: var(--muted); }
+  .sc-head { display: flex; align-items: flex-start; gap: 15px; }
+  .service-card h3 { font-size: 20px; margin-bottom: 5px; }
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .sc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .dur { font-size: 13px; color: #cbd5e1; font-weight: 600; }
   .toggle-tag {
-    flex-shrink: 0;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 5px 11px;
+    padding: 6px 13px;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #cbd5e1;
+    transition: all .2s;
   }
-  .selected .toggle-tag { background: var(--amber); color: #0c0d10; border-color: var(--amber); }
+  .selected .toggle-tag { background: var(--gold); color: #090a0d; border-color: var(--gold); }
 
   .extras-bar {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px 22px;
+    border-radius: 18px;
+    padding: 20px 24px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
   }
-  .extras-label { font-size: 13px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+  .extras-label { font-size: 13.5px; color: #cbd5e1; font-weight: 600; margin-right: 4px; }
   .extra-chip {
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: #e2e8f0;
-    padding: 7px 13px;
+    padding: 8px 15px;
     border-radius: 999px;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all .15s;
+    transition: all .18s;
   }
-  .extra-chip.selected { background: var(--amber); color: #0c0d10; border-color: var(--amber); }
+  .extra-chip:hover { border-color: var(--gold); }
+  .extra-chip.selected { background: var(--gold); color: #090a0d; border-color: var(--gold); }
 
-  .booking-wrap { background: #101218; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  /* SPLIT CRAFT SHOWCASE */
+  .craft-section {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .standards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0 30px;
+  }
+  .std-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    transition: border-color .22s, transform .22s;
+  }
+  .std-box:hover { border-color: rgba(232,168,56,0.45); transform: translateY(-2px); }
+  .std-num { font-family: 'Space Grotesk', sans-serif; color: var(--gold); font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .std-box h3 { font-size: 16px; margin-bottom: 5px; }
+  .std-box p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+  .craft-photo {
+    position: relative;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid rgba(232,168,56,0.28);
+    box-shadow: 0 30px 64px rgba(0,0,0,0.55);
+    aspect-ratio: 4 / 3;
+  }
+  .craft-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s var(--ease);
+  }
+  .craft-photo:hover img { transform: scale(1.03); }
+  .craft-badge {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    background: rgba(9, 10, 13, 0.86);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(232,168,56,0.28);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .craft-badge strong { display: block; font-size: 14px; color: #fff; }
+  .craft-badge span { font-size: 12.5px; color: var(--muted); }
+  .gold-pill {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border: 1px solid rgba(232,168,56,0.35);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* BOOKING SECTION */
   .booking-grid {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
@@ -239,93 +422,300 @@
   .form-box {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 28px;
+    border-radius: 24px;
+    padding: 32px;
   }
-  .field { margin-bottom: 14px; }
-  .field label { display: block; font-size: 13px; font-weight: 600; color: #e2e8f0; margin-bottom: 6px; }
-  .field input, .field select {
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: #e2e8f0; margin-bottom: 8px; }
+  .field input {
     width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
+    padding: 13px 15px;
+    border-radius: 12px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: #fff;
     font-family: inherit;
     font-size: 14.5px;
     outline: none;
+    transition: border-color .2s, box-shadow .2s;
   }
-  .field input:focus, .field select:focus { border-color: var(--amber); }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,168,56,0.12); }
+
+  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .slot-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .slot-pill:hover { border-color: rgba(232,168,56,0.5); color: #fff; }
+  .slot-pill.active { background: var(--gold); color: #090a0d; border-color: var(--gold); font-weight: 700; }
 
   .wa-phone {
     background: #0b141a;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 22px;
+    border: 6px solid #1e2330;
+    border-radius: 28px;
     padding: 20px;
+    box-shadow: 0 26px 56px rgba(0,0,0,0.45);
   }
   .wa-top {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding-bottom: 12px;
+    justify-content: space-between;
+    padding-bottom: 14px;
     border-bottom: 1px solid rgba(255,255,255,0.08);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
+  .wa-user { display: flex; align-items: center; gap: 11px; }
   .wa-avatar {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: var(--amber);
-    color: #0c0d10;
+    background: var(--gold);
+    color: #090a0d;
     font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 14px;
   }
+  .wa-status { font-size: 11.5px; color: #4ade80; font-weight: 600; }
   .wa-bubble {
     background: #005c4b;
     color: #e9edef;
-    border-radius: 14px 14px 4px 14px;
-    padding: 14px 16px;
+    border-radius: 16px 16px 4px 16px;
+    padding: 15px 17px;
     font-size: 13.5px;
     white-space: pre-line;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
   .wa-reply {
     background: #202c33;
     color: #cbd5e1;
-    border-radius: 14px 14px 14px 4px;
-    padding: 12px 15px;
+    border-radius: 16px 16px 16px 4px;
+    padding: 13px 16px;
     font-size: 13px;
   }
+  .typing-dots { display: none; align-items: center; gap: 4px; padding: 4px 0; }
+  .typing-dots.show { display: inline-flex; }
+  .typing-dots span {
+    width: 6px; height: 6px; border-radius: 50%; background: #8696a0;
+    animation: bounceDot 1s infinite ease-in-out;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: .15s; }
+  .typing-dots span:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounceDot {
+    0%, 80%, 100% { transform: translateY(0); opacity: .4; }
+    40% { transform: translateY(-4px); opacity: 1; }
+  }
 
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+  /* REVIEWS + FAQ */
+  .social-section { background: var(--bg-alt); border-top: 1px solid var(--border); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform .24s var(--ease), border-color .24s;
+  }
+  .review-card:hover { transform: translateY(-3px); border-color: rgba(232,168,56,0.4); }
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+  .review-card p { font-size: 14px; color: #e2e8f0; line-height: 1.62; }
+  .rev-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .rev-dot {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold-soft); color: var(--gold);
+    font-weight: 700; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .rev-foot strong { display: block; color: #fff; line-height: 1.2; }
+  .rev-foot span { color: var(--muted); font-size: 12px; }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .faq-item.open { border-color: rgba(232,168,56,0.55); }
+  .faq-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 22px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+  }
+  .faq-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--surface-2); color: var(--gold);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+    transition: transform .25s var(--ease), background .25s, color .25s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--gold); color: #090a0d; }
+  .faq-body { max-height: 0; overflow: hidden; transition: max-height .32s var(--ease); }
+  .faq-body-inner { padding: 0 22px 20px; font-size: 14px; color: var(--muted); line-height: 1.62; }
+
+  /* PRE-FOOTER CTA BANNER */
+  .cta-wrap { padding: 72px 24px 0; }
+  .cta-banner {
+    max-width: 1180px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1b1710 0%, #141720 65%);
+    border: 1.5px solid rgba(232,168,56,0.45);
+    border-radius: 28px;
+    padding: 50px 46px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    box-shadow: 0 28px 60px rgba(0,0,0,0.45);
+  }
+  .cta-banner h2 { font-size: clamp(24px, 3vw, 34px); max-width: 540px; line-height: 1.15; margin-bottom: 10px; }
+  .cta-banner h2 span { color: var(--gold); }
+  .cta-banner p { color: var(--muted); font-size: 15px; max-width: 490px; }
+
+  /* FULL 3-COLUMN FOOTER */
+  footer {
+    background: #060709;
+    color: var(--muted);
+    padding: 68px 24px 32px;
+    margin-top: 72px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .footer-grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    margin-bottom: 14px;
+  }
+  .footer-col p, .footer-col a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 8px;
+    line-height: 1.55;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1180px;
+    margin: 24px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    color: #6b7280;
+  }
+
+  /* FLOATING WHATSAPP FAB */
+  .wa-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--wa);
+    color: #052e16;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 13px 18px;
+    border-radius: 999px;
+    box-shadow: 0 14px 34px rgba(34, 197, 94, 0.35);
+    transition: transform .22s var(--ease), background .22s;
+  }
+  .wa-fab:hover { background: #4ade80; transform: translateY(-3px); }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  footer {
-    padding: 34px 24px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
   }
-  @media (max-width: 860px) {
+
+  @media (max-width: 900px) {
     .hero {
       min-height: auto;
       background:
-        linear-gradient(180deg, rgba(12,13,16,0.88) 0%, rgba(12,13,16,0.96) 100%),
+        linear-gradient(180deg, rgba(9,10,13,0.88) 0%, rgba(9,10,13,0.97) 100%),
         url('../assets/vangogh-hero.jpg') center / cover no-repeat;
     }
-    .bento, .booking-grid { grid-template-columns: 1fr; }
+    .bento, .split-grid, .standards-grid, .booking-grid, .reviews-grid, .faq-layout, .footer-grid {
+      grid-template-columns: 1fr;
+    }
     .nav-links a:not(.btn) { display: none; }
-    .row-2 { grid-template-columns: 1fr; }
+    .cta-banner { padding: 36px 26px; }
+    .wa-fab span { display: none; }
+    .wa-fab { padding: 14px; }
+  }
+  @media (max-width: 520px) {
+    .nav-inner { padding: 11px 16px; gap: 10px; }
+    .brand { font-size: 15.5px; white-space: nowrap; }
+    .nav-links .btn { padding: 9px 12px !important; font-size: 12.5px !important; white-space: nowrap; }
   }
 </style>
 </head>
 <body>
 
 <div class="demo-bar">
-  Propuesta interactiva creada para <strong>Van Gogh Barber (C.C. La Casona I)</strong> por Luis Martínez ·
+  Propuesta interactiva v3 creada para <strong>Van Gogh Barber (C.C. La Casona I)</strong> por Luis Martínez ·
   <a href="https://wa.me/584241418642?text=Hola%20Luis%2C%20vi%20la%20propuesta%20web%20para%20Van%20Gogh%20Barber%20y%20quiero%20activarla" target="_blank">Activar esta web</a>
 </div>
 
@@ -333,7 +723,9 @@
   <div class="nav-inner">
     <a class="brand" href="#">VAN GOGH <span>BARBER</span></a>
     <div class="nav-links">
-      <a href="#servicios">Combos y Servicios</a>
+      <a href="#servicios">Combos</a>
+      <a href="#experiencia">El Ritual</a>
+      <a href="#preguntas">Preguntas</a>
       <a href="#reservar" class="btn btn-wa" style="padding:10px 16px; font-size:13.5px;">Reservar por WhatsApp</a>
     </div>
   </div>
@@ -348,8 +740,8 @@
         Deja de perder dos horas esperando turno o chateando para preguntar qué incluye cada combo. Elige tu servicio aquí y reserva directo en nuestro WhatsApp.
       </p>
       <div class="hero-actions">
-        <a href="#servicios" class="btn">Elegir mi servicio</a>
-        <a href="#reservar" class="btn btn-ghost">Ver horario y reservar</a>
+        <a href="#servicios" class="btn">Armar mi reserva</a>
+        <a href="#reservar" class="btn btn-ghost">Ver horarios disponibles</a>
       </div>
       <div class="hero-stats">
         <div><strong>Lun – Sáb</strong>9:00 a.m. a 6:00 p.m.</div>
@@ -360,130 +752,376 @@
   </div>
 </header>
 
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-star">✦</span>Fade de Precisión</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Ritual de Toalla Caliente</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Perfilado a Navaja</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Pigmentación Natural</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Cirugía Capilar</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Abierto Domingos</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>C.C. La Casona I · Piso 2</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Fade de Precisión</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Ritual de Toalla Caliente</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Perfilado a Navaja</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Pigmentación Natural</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Cirugía Capilar</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>Abierto Domingos</div>
+    <div class="marquee-item"><span class="marquee-star">✦</span>C.C. La Casona I · Piso 2</div>
+  </div>
+</div>
+
 <section id="servicios">
   <div class="container">
-    <div class="sec-kicker">Arma tu turno</div>
-    <h2 class="sec-title">Los 3 servicios favoritos de nuestros clientes</h2>
-    <p class="sec-sub">Toca lo que quieres hacerte hoy y el mensaje de reserva se actualiza en tiempo real abajo.</p>
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Arma tu turno</div>
+        <h2 class="sec-title">Los 3 servicios favoritos de nuestros clientes</h2>
+      </div>
+      <p class="sec-sub">Toca lo que quieres hacerte hoy y tu mensaje de reserva se actualiza automáticamente abajo.</p>
+    </div>
 
     <div class="bento">
       <div class="service-hero selected" data-service="Combo Corte + Barba" onclick="toggleMain(this)">
         <div>
+          <div class="icon-badge">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          </div>
           <span class="badge-best">Más elegido · Experiencia completa</span>
           <h3>Combo Corte + Barba</h3>
-          <p>
-            Degradado o corte clásico de precisión + perfilado de barba a navaja y ritual de toalla caliente. Sales listo en una sola sesión.
-          </p>
+          <p class="lead">Sales listo en una sola sesión, con degradado limpio y barba perfilada al milímetro.</p>
+          <ul class="feat-list">
+            <li><span class="feat-check">✓</span>Fade o corte clásico adaptado a tu rostro</li>
+            <li><span class="feat-check">✓</span>Perfilado a navaja con ritual de toalla caliente</li>
+            <li><span class="feat-check">✓</span>Lavado, secado y acabado con productos premium</li>
+          </ul>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="color:var(--amber); font-weight:700; font-size:14px;">Duración aprox. 60 min</span>
-          <span class="toggle-tag">Elegido ✓</span>
+        <div class="sc-foot">
+          <span class="dur" style="color:var(--gold);">Duración aprox. 60 min</span>
+          <span class="toggle-tag">En tu reserva ✓</span>
         </div>
       </div>
 
       <div class="bento-stack">
         <div class="service-card" data-service="Corte de Cabello" onclick="toggleMain(this)">
-          <div>
-            <h3>Corte de Cabello</h3>
-            <p>Fade limpio, tijera o corte ejecutivo adaptado a tu tipo de rostro con lavado incluido.</p>
+          <div class="sc-head">
+            <div class="icon-badge">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+            </div>
+            <div>
+              <h3>Corte de Cabello</h3>
+              <p>Fade limpio, tijera o corte ejecutivo definido con precisión y lavado refrescante incluido.</p>
+            </div>
           </div>
-          <span class="toggle-tag">+ Añadir</span>
+          <div class="sc-foot">
+            <span class="dur">Duración aprox. 40 min</span>
+            <span class="toggle-tag">+ Añadir</span>
+          </div>
         </div>
 
         <div class="service-card" data-service="Corte + Barba + Pigmentación" onclick="toggleMain(this)">
-          <div>
-            <h3>Corte + Barba + Pigmentación</h3>
-            <p>Definición nítida y sombreado natural de barba para mayor densidad y contraste.</p>
+          <div class="sc-head">
+            <div class="icon-badge">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4l-6.3 4.4 2.3-7.2-6-4.4h7.6z"/></svg>
+            </div>
+            <div>
+              <h3>Corte + Barba + Pigmentación</h3>
+              <p>Contorno ultra nítido y sombreado natural para rellenar densidad sin verse artificial.</p>
+            </div>
           </div>
-          <span class="toggle-tag">+ Añadir</span>
+          <div class="sc-foot">
+            <span class="dur">Duración aprox. 75 min</span>
+            <span class="toggle-tag">+ Añadir</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="extras-bar reveal">
+    <div class="extras-bar">
       <span class="extras-label">Complementos opcionales (toca para sumar):</span>
-      <button type="button" class="extra-chip" data-service="Arreglo de Barba" onclick="toggleExtra(this)">+ Solo Barba</button>
+      <button type="button" class="extra-chip" data-service="Solo Barba" onclick="toggleExtra(this)">+ Solo Barba</button>
       <button type="button" class="extra-chip" data-service="Cirugía Capilar" onclick="toggleExtra(this)">+ Cirugía Capilar</button>
       <button type="button" class="extra-chip" data-service="Mascarilla Facial" onclick="toggleExtra(this)">+ Limpieza / Mascarilla Facial</button>
     </div>
   </div>
 </section>
 
-<section class="booking-wrap" id="reservar">
+<section class="craft-section" id="experiencia">
   <div class="container">
-    <div class="sec-kicker">Reserva en 20 segundos</div>
-    <h2 class="sec-title">Aparta tu silla directo por WhatsApp</h2>
-    <p class="sec-sub">Sin apps externas ni registros largos. Mira cómo llega tu reserva lista al barbero.</p>
+    <div class="split-grid reveal">
+      <div>
+        <div class="sec-kicker">El estándar Van Gogh</div>
+        <h2 class="sec-title">Más que un corte rápido: detalle, higiene y respeto por tu agenda</h2>
 
-    <div class="booking-grid reveal">
-      <form class="form-box" onsubmit="sendBooking(event)">
-        <div class="field">
-          <label for="cliente">Tu nombre</label>
-          <input id="cliente" type="text" placeholder="Ej. Carlos Pérez" oninput="updatePreview()" required>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="dia">Día</label>
-            <select id="dia" onchange="updatePreview()">
-              <option>Hoy</option>
-              <option>Mañana</option>
-              <option>Lunes</option>
-              <option>Martes</option>
-              <option>Miércoles</option>
-              <option>Jueves</option>
-              <option>Viernes</option>
-              <option>Sábado</option>
-              <option>Domingo</option>
-            </select>
+        <div class="standards-grid">
+          <div class="std-box">
+            <div class="std-num">01 / PRECISIÓN</div>
+            <h3>Acabado al detalle</h3>
+            <p>Degradados limpios y contornos parejos que se siguen viendo bien a la semana siguiente.</p>
           </div>
-          <div class="field">
-            <label for="hora">Horario preferido</label>
-            <select id="hora" onchange="updatePreview()">
-              <option>Mañana (9:00 a.m. – 12:00 p.m.)</option>
-              <option>Mediodía (12:00 p.m. – 3:00 p.m.)</option>
-              <option>Tarde (3:00 p.m. – 6:00 p.m.)</option>
-            </select>
+          <div class="std-box">
+            <div class="std-num">02 / HIGIENE</div>
+            <h3>Equipos esterilizados</h3>
+            <p>Hojilla nueva en cada cliente y desinfección rigurosa entre cada servicio.</p>
+          </div>
+          <div class="std-box">
+            <div class="std-num">03 / RITUAL</div>
+            <h3>Toalla caliente y aceites</h3>
+            <p>Cuidado real de la piel para evitar irritación después del perfilado.</p>
+          </div>
+          <div class="std-box">
+            <div class="std-num">04 / HORARIO</div>
+            <h3>Abiertos los 7 días</h3>
+            <p>Incluso domingos de 11:00 a.m. a 5:00 p.m. en el C.C. La Casona I.</p>
           </div>
         </div>
-        <button type="submit" class="btn btn-wa" style="width:100%; padding:14px; font-size:15px;">
-          Confirmar turno por WhatsApp
-        </button>
-      </form>
 
-      <div class="wa-phone">
-        <div class="wa-top">
-          <div class="wa-avatar">VG</div>
+        <a href="#reservar" class="btn">Apartar mi silla ahora →</a>
+      </div>
+
+      <div class="craft-photo">
+        <img src="../assets/vangogh-detail.jpg" alt="Herramientas de barbería profesional y toalla caliente en Van Gogh Barber" loading="lazy">
+        <div class="craft-badge">
           <div>
-            <div style="font-weight:700; font-size:14.5px;">Van Gogh Barber · Citas</div>
-            <div style="font-size:12px; color:#8696a0;">+58 412-9456313 · C.C. La Casona I</div>
+            <strong>C.C. La Casona I · Piso 2</strong>
+            <span>Local N2-12 · San Antonio de los Altos</span>
           </div>
-        </div>
-        <div class="wa-bubble" id="waPreview"></div>
-        <div class="wa-reply">
-          ¡Listo! Revisamos agenda y te confirmamos tu hora exacta en La Casona I.
+          <span class="gold-pill">7 días abierto</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<section id="reservar">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Reserva en 20 segundos</div>
+        <h2 class="sec-title">Aparta tu silla directo por WhatsApp</h2>
+      </div>
+      <p class="sec-sub">Sin apps externas ni registros largos. Toca tu día y turno, y mira cómo llega listo al barbero.</p>
+    </div>
+
+    <div class="booking-grid reveal">
+      <form class="form-box" onsubmit="sendBooking(event)">
+        <div class="field">
+          <label for="cliente">Tu nombre</label>
+          <input id="cliente" type="text" placeholder="Ej. Carlos Pérez" oninput="triggerUpdate()" required>
+        </div>
+
+        <div class="field">
+          <label>¿Qué día quieres venir?</label>
+          <div class="pill-group" id="dayPills">
+            <button type="button" class="slot-pill active" onclick="pickDay(this,'Hoy')">Hoy</button>
+            <button type="button" class="slot-pill" onclick="pickDay(this,'Mañana')">Mañana</button>
+            <button type="button" class="slot-pill" onclick="pickDay(this,'Viernes')">Viernes</button>
+            <button type="button" class="slot-pill" onclick="pickDay(this,'Sábado')">Sábado</button>
+            <button type="button" class="slot-pill" onclick="pickDay(this,'Domingo')">Domingo</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Bloque horario preferido</label>
+          <div class="pill-group" id="timePills">
+            <button type="button" class="slot-pill active" onclick="pickTime(this,'Mañana (9:00 a.m. – 12:00 p.m.)')">Mañana (9am – 12pm)</button>
+            <button type="button" class="slot-pill" onclick="pickTime(this,'Mediodía (12:00 p.m. – 3:00 p.m.)')">Mediodía (12pm – 3pm)</button>
+            <button type="button" class="slot-pill" onclick="pickTime(this,'Tarde (3:00 p.m. – 6:00 p.m.)')">Tarde (3pm – 6pm)</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-wa" style="width:100%; padding:15px; font-size:15px; margin-top:6px;">
+          Confirmar turno por WhatsApp
+        </button>
+      </form>
+
+      <div class="wa-phone">
+        <div class="wa-top">
+          <div class="wa-user">
+            <div class="wa-avatar">VG</div>
+            <div>
+              <div style="font-weight:700; font-size:14.5px;">Van Gogh Barber · Citas</div>
+              <div class="wa-status" id="waStatus">en línea · +58 412-9456313</div>
+            </div>
+          </div>
+          <div style="font-size:11px; color:#8696a0; font-weight:600;">Vista previa</div>
+        </div>
+        <div class="wa-bubble" id="waPreview"></div>
+        <div class="wa-reply">
+          <div class="typing-dots" id="typingDots"><span></span><span></span><span></span></div>
+          <div id="waReplyText">¡Listo! Revisamos silla disponible y te confirmamos tu hora exacta en La Casona I.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="social-section" id="preguntas">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Clientes fijos</div>
+        <h2 class="sec-title">Por qué vuelven cada 15 días</h2>
+      </div>
+      <p class="sec-sub">La diferencia se nota en el degradado y en no perder medio sábado esperando turno.</p>
+    </div>
+
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p>"El mejor fade que me han hecho en San Antonio. Reservo por WhatsApp, llego a mi hora y salgo en 45 minutos sin estrés."</p>
+        </div>
+        <div class="rev-foot">
+          <div class="rev-dot">JR</div>
+          <div><strong>José R.</strong><span>Combo Corte + Barba</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p>"Excelente ambiente en La Casona I, súper limpio y el detalle con la navaja y toalla caliente se siente de otro nivel."</p>
+        </div>
+        <div class="rev-foot">
+          <div class="rev-dot">MG</div>
+          <div><strong>Miguel G.</strong><span>Corte + Pigmentación</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p>"Que abran los domingos salva vidas cuando uno trabaja toda la semana. Atención puntual y trato de primera."</p>
+        </div>
+        <div class="rev-foot">
+          <div class="rev-dot">AL</div>
+          <div><strong>Alejandro L.</strong><span>Cliente frecuente</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-layout reveal">
+      <div>
+        <div class="sec-kicker">Preguntas frecuentes</div>
+        <h2 class="sec-title">Todo claro antes de venir</h2>
+        <p class="sec-sub" style="margin-top:10px;">Resolvemos las dudas más comunes para que reserves sin rodeos.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+            <span>¿Debo reservar o también atienden por orden de llegada?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body" style="max-height:180px;">
+            <div class="faq-body-inner">Atendemos ambas modalidades, pero quienes reservan por WhatsApp tienen prioridad de silla para entrar a su hora exacta sin hacer cola, especialmente viernes y sábados.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+            <span>¿Qué métodos de pago aceptan?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">Aceptamos PagoMóvil, punto de venta, divisas en efectivo y transferencias digitales directamente en el local.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+            <span>¿Dónde exactamente están dentro de La Casona I?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">Estamos en el C.C. La Casona I, Piso 2, Local N2-12, San Antonio de los Altos. Contamos con estacionamiento del centro comercial.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+            <span>¿Cuánto tiempo toma el Combo Corte + Barba?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">Aproximadamente 50 a 60 minutos dependiendo del estilo y si agregas pigmentación o mascarilla facial. Nos tomamos el tiempo necesario para que el acabado quede nítido.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-wrap">
+  <div class="cta-banner reveal">
+    <div>
+      <h2>Asegura tu silla hoy y olvídate de <span>hacer colas.</span></h2>
+      <p>Tu combo listo en 2 toques directo al WhatsApp de Van Gogh Barber en C.C. La Casona I.</p>
+    </div>
+    <a href="#reservar" class="btn" style="padding:15px 26px; font-size:15px;">Reservar mi turno →</a>
+  </div>
+</div>
+
 <footer>
-  <strong style="color:#fff;">Van Gogh Barber</strong> · C.C. La Casona I, Piso 2, Local N2-12, San Antonio de los Altos.<br>
-  Propuesta web diseñada por Luis Ángel Martínez · (+58) 424-1418642
+  <div class="footer-grid">
+    <div>
+      <div class="brand" style="display:inline-block; margin-bottom:14px;">VAN GOGH <span>BARBER</span></div>
+      <p style="max-width:340px; line-height:1.65;">Barbería y estética masculina de precisión en San Antonio de los Altos. Cortes limpios, barba al detalle y agenda puntual.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Ubicación y Horarios</h4>
+      <p>C.C. La Casona I, Piso 2, Local N2-12,<br>San Antonio de los Altos, Miranda.</p>
+      <p>Lun – Sáb: 9:00 a.m. – 6:00 p.m.<br>Domingos: 11:00 a.m. – 5:00 p.m.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Reserva Directa</h4>
+      <a href="https://wa.me/584129456313" target="_blank">WhatsApp: +58 412-9456313</a>
+      <a href="#servicios">Ver combos y servicios</a>
+      <a href="#experiencia">Nuestro estándar de higiene</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© Van Gogh Barber · C.C. La Casona I, San Antonio de los Altos.</div>
+    <div>Propuesta web interactiva diseñada por Luis Ángel Martínez · (+58) 424-1418642</div>
+  </div>
 </footer>
+
+<a class="wa-fab" href="https://wa.me/584129456313?text=Hola%20Van%20Gogh%20Barber%2C%20quiero%20apartar%20un%20turno" target="_blank" aria-label="Reservar por WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.63-.15-.2-1.24-1.65-1.24-3.15s.78-2.24 1.06-2.54c.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+  <span>Reservar</span>
+</a>
 
 <script>
   const selected = new Set(['Combo Corte + Barba']);
+  let chosenDay = 'Hoy';
+  let chosenTime = 'Mañana (9:00 a.m. – 12:00 p.m.)';
+  let typingTimer;
+
   function buildMsg() {
     const cliente = document.getElementById('cliente').value.trim() || 'Carlos Pérez';
-    const dia = document.getElementById('dia').value;
-    const hora = document.getElementById('hora').value;
     const list = Array.from(selected);
     const serv = list.length ? list.join(', ') : 'Consulta de servicios';
-    return `Hola Van Gogh Barber, quiero apartar turno:\n\n• Cliente: ${cliente}\n• Servicio(s): ${serv}\n• Día: ${dia}\n• Horario: ${hora}\n\n¿Qué hora tienen disponible?`;
+    return `Hola Van Gogh Barber, quiero apartar turno:\n\n• Cliente: ${cliente}\n• Servicio(s): ${serv}\n• Día: ${chosenDay}\n• Horario: ${chosenTime}\n\n¿Qué hora tienen disponible?`;
   }
   function updatePreview() {
     document.getElementById('waPreview').textContent = buildMsg();
+  }
+  function triggerUpdate() {
+    updatePreview();
+    const status = document.getElementById('waStatus');
+    const dots = document.getElementById('typingDots');
+    const reply = document.getElementById('waReplyText');
+    status.textContent = 'actualizando reserva...';
+    dots.classList.add('show');
+    reply.style.display = 'none';
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => {
+      status.textContent = 'en línea · +58 412-9456313';
+      dots.classList.remove('show');
+      reply.style.display = 'block';
+    }, 500);
   }
   function toggleMain(el) {
     const name = el.dataset.service;
@@ -495,9 +1133,9 @@
     } else {
       selected.add(name);
       el.classList.add('selected');
-      tag.textContent = 'Elegido ✓';
+      tag.textContent = 'En tu reserva ✓';
     }
-    updatePreview();
+    triggerUpdate();
   }
   function toggleExtra(btn) {
     const name = btn.dataset.service;
@@ -508,16 +1146,42 @@
       selected.add(name);
       btn.classList.add('selected');
     }
-    updatePreview();
+    triggerUpdate();
+  }
+  function pickDay(btn, day) {
+    chosenDay = day;
+    document.querySelectorAll('#dayPills .slot-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    triggerUpdate();
+  }
+  function pickTime(btn, time) {
+    chosenTime = time;
+    document.querySelectorAll('#timePills .slot-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    triggerUpdate();
   }
   function sendBooking(e) {
     e.preventDefault();
     window.open('https://wa.me/584129456313?text=' + encodeURIComponent(buildMsg()), '_blank');
   }
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const body = item.querySelector('.faq-body');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-body').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
   updatePreview();
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.05 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
