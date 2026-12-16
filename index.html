@@ -3,110 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luis Martínez · Páginas Web y Catálogos WhatsApp para Negocios</title>
+<title>Luis Martínez · Webs que Filtran Clientes Directo a tu WhatsApp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Inter', -apple-system, sans-serif;
-    background: #0f172a;
+    background: #0d1016;
     color: #f8fafc;
     line-height: 1.6;
-    min-height: 100vh;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 56px 20px; }
-  .pill {
-    display: inline-block;
-    background: rgba(56, 189, 248, 0.14);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 12.5px;
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 24px; }
+  .eyebrow {
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #38bdf8;
     margin-bottom: 14px;
   }
-  h1 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
-  .lead { color: #94a3b8; font-size: 16px; max-width: 640px; margin-bottom: 28px; }
+  h1 {
+    font-size: clamp(30px, 4.5vw, 48px);
+    line-height: 1.1;
+    max-width: 720px;
+    margin-bottom: 16px;
+  }
+  h1 span { color: #22c55e; }
+  .lead { color: #94a3b8; font-size: 16.5px; max-width: 640px; margin-bottom: 28px; }
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     background: #22c55e;
     color: #052e16;
-    padding: 12px 22px;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 14.5px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
     text-decoration: none;
   }
-  .btn:hover { background: #16a34a; color: #fff; }
-  h2 { font-size: 20px; font-weight: 700; margin: 46px 0 18px; color: #e2e8f0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .btn:hover { background: #4ade80; }
+  h2 { font-size: 22px; margin: 54px 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
   .card {
-    background: #1e293b;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    background: #151923;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 18px;
+    overflow: hidden;
     text-decoration: none;
     color: inherit;
-    transition: transform .15s, border-color .15s;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s, border-color .18s;
   }
-  .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
-  .tag { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: #38bdf8; font-weight: 700; margin-bottom: 8px; }
-  .card h3 { font-size: 18px; margin-bottom: 6px; }
-  .card p { font-size: 13.5px; color: #94a3b8; margin-bottom: 16px; }
-  .link-txt { color: #38bdf8; font-weight: 700; font-size: 13.5px; }
-  footer { margin-top: 56px; color: #64748b; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; }
+  .card:hover { transform: translateY(-4px); border-color: #22c55e; }
+  .card img { width: 100%; height: 175px; object-fit: cover; display: block; }
+  .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .tag { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: #38bdf8; font-weight: 700; margin-bottom: 6px; }
+  .card h3 { font-size: 19px; margin-bottom: 6px; }
+  .card p { font-size: 13.5px; color: #94a3b8; margin-bottom: 14px; }
+  .go { color: #22c55e; font-weight: 700; font-size: 13.5px; }
+  footer { margin-top: 56px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; color: #64748b; font-size: 13px; }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <span class="pill">Los Teques · San Antonio de los Altos · Remoto</span>
-    <h1>Páginas Web y Catálogos directos a WhatsApp para tu negocio.</h1>
+    <div class="eyebrow">Altos Mirandinos · Caracas · Remoto</div>
+    <h1>Deja de responder <span>"¿precio?"</span> 50 veces al día. Convierte visitas en pedidos listos en tu WhatsApp.</h1>
     <p class="lead">
-      Diseño páginas rápidas, modernas y adaptadas a celular para que tus clientes vean tus servicios, coticen o agenden citas directo en tu WhatsApp — sin comisiones ni apps complicadas.
+      Diseño páginas rápidas, con identidad propia y formularios inteligentes para que tus clientes lleguen a tu WhatsApp con todos los datos listos para cerrar la venta o confirmar su cita.
     </p>
-    <a class="btn" href="https://wa.me/584241418642?text=Hola%20Luis%2C%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank">
-      Escríbeme por WhatsApp (+58 424-1418642)
+    <a class="btn" href="https://wa.me/584241418642?text=Hola%20Luis%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank">
+      Pedir mi propuesta gratis por WhatsApp
     </a>
 
-    <h2>Ejemplos Interactivos en Vivo</h2>
+    <h2>Demos Interactivas Reales</h2>
     <div class="grid">
       <a class="card" href="./ecodent/">
-        <div>
-          <div class="tag">Clínica Odontológica</div>
-          <h3>Ecodent</h3>
-          <p>Web profesional con especialidades y agendador interactivo de citas directo a WhatsApp.</p>
+        <img src="./assets/ecodent-hero.jpg" alt="Demo Ecodent">
+        <div class="card-body">
+          <div>
+            <div class="tag">Clínica Odontológica</div>
+            <h3>Ecodent</h3>
+            <p>Web editorial cálida con citas pre-filtradas y vista previa en vivo del WhatsApp.</p>
+          </div>
+          <span class="go">Abrir demo en vivo →</span>
         </div>
-        <span class="link-txt">Abrir demo interactiva →</span>
       </a>
 
       <a class="card" href="./van-gogh-barber/">
-        <div>
-          <div class="tag">Barbería &amp; Estética</div>
-          <h3>Van Gogh Barber</h3>
-          <p>Diseño oscuro de lujo con selección múltiple de servicios y reserva rápida por WhatsApp.</p>
+        <img src="./assets/vangogh-hero.jpg" alt="Demo Van Gogh Barber">
+        <div class="card-body">
+          <div>
+            <div class="tag">Barbería &amp; Estética</div>
+            <h3>Van Gogh Barber</h3>
+            <p>Estética oscura premium con combos interactivos y reserva rápida sin colas.</p>
+          </div>
+          <span class="go">Abrir demo en vivo →</span>
         </div>
-        <span class="link-txt">Abrir demo interactiva →</span>
       </a>
 
       <a class="card" href="./total-repuestos/">
-        <div>
-          <div class="tag">Repuestos Automotrices</div>
-          <h3>Total Repuestos LMGV</h3>
-          <p>Cotizador instantáneo por marca, modelo, año y pieza que envía el pedido ordenado a WhatsApp.</p>
+        <img src="./assets/repuestos-hero.jpg" alt="Demo Total Repuestos LMGV">
+        <div class="card-body">
+          <div>
+            <div class="tag">Repuestos Automotrices</div>
+            <h3>Total Repuestos LMGV</h3>
+            <p>Cotizador de autopartes que filtra marca, modelo, año y pieza antes de abrir WhatsApp.</p>
+          </div>
+          <span class="go">Abrir demo en vivo →</span>
         </div>
-        <span class="link-txt">Abrir demo interactiva →</span>
       </a>
     </div>
 
     <footer>
-      Luis Ángel Martínez Baptista · Ingeniería en Informática · angelx07mb@gmail.com · (+58) 424-1418642
+      Luis Ángel Martínez Baptista · Desarrollo Web &amp; Automatización · (+58) 424-1418642 · angelx07mb@gmail.com
     </footer>
   </div>
 </body>
