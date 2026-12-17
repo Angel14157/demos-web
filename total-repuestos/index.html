@@ -113,6 +113,7 @@
     padding: 66px 24px;
   }
   .hero-copy { max-width: 555px; }
+  .hero-mobile-media { display: none; }
   .eyebrow {
     font-size: 12px;
     font-weight: 700;
@@ -670,23 +671,112 @@
   @media (max-width: 900px) {
     .hero {
       min-height: auto;
-      background:
-        linear-gradient(180deg, rgba(15,18,23,0.88) 0%, rgba(15,18,23,0.97) 100%),
-        url('../assets/repuestos-hero.jpg') center / cover no-repeat;
+      background: var(--bg);
     }
-    .quoter-grid, .bento, .split-grid, .reviews-grid, .faq-layout, .footer-grid {
+    .hero-inner { padding: 26px 20px 44px; }
+    .hero-copy { max-width: 100%; }
+    .hero-mobile-media {
+      display: block;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 20px 42px rgba(0,0,0,0.45);
+    }
+    .hero-mobile-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 82% 50%;
+      display: block;
+    }
+    .hero-mobile-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 18, 23, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(249,115,22,0.4);
+      color: #fb923c;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .quoter-grid, .bento, .split-grid, .faq-layout, .footer-grid {
       grid-template-columns: 1fr;
+    }
+    .reviews-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .reviews-grid::-webkit-scrollbar { display: none; }
+    .review-card {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
     }
     .nav-links a:not(.btn) { display: none; }
     .row-2 { grid-template-columns: 1fr; }
-    .cta-banner { padding: 36px 26px; }
+    .cta-banner { padding: 34px 24px; }
+    .cta-banner .btn { width: 100%; }
     .wa-fab span { display: none; }
-    .wa-fab { padding: 14px; }
+    .wa-fab { padding: 13px; right: 16px; bottom: 16px; }
   }
-  @media (max-width: 520px) {
-    .nav-inner { padding: 11px 16px; gap: 10px; }
+  @media (max-width: 560px) {
+    .demo-bar { font-size: 11px; padding: 6px 12px; line-height: 1.35; }
+    .nav-inner { padding: 10px 16px; gap: 10px; }
     .brand { font-size: 14.5px; white-space: nowrap; }
-    .nav-links .btn { padding: 9px 12px !important; font-size: 12.5px !important; white-space: nowrap; }
+    .nav-links .btn { padding: 8px 12px !important; font-size: 12px !important; white-space: nowrap; border-radius: 9px; }
+    section { padding: 54px 18px; }
+    .sec-head { margin-bottom: 26px; gap: 10px; }
+    h1 { font-size: 30px; line-height: 1.09; margin-bottom: 14px; }
+    .hero-lead { font-size: 15px; margin-bottom: 20px; }
+    .hero-actions { flex-direction: column; gap: 10px; margin-bottom: 22px; }
+    .hero-actions .btn { width: 100%; padding: 14px 18px; font-size: 15px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 16px;
+    }
+    .hero-stats > div {
+      background: var(--surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 13px;
+      padding: 11px 10px;
+      font-size: 11.5px;
+      line-height: 1.3;
+    }
+    .hero-stats strong { font-size: 13px; margin-bottom: 3px; line-height: 1.15; }
+    .quote-form { padding: 22px 18px; border-radius: 20px; }
+    .wa-phone { padding: 16px; border-radius: 22px; border-width: 4px; }
+    .line-main { padding: 26px 22px; border-radius: 20px; }
+    .line-main h3 { font-size: 22px; }
+    .line-card { padding: 22px 20px; border-radius: 18px; }
+    .line-card h3 { font-size: 18px; }
+    .lc-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .stock-photo { aspect-ratio: auto; border-radius: 20px; background: var(--surface); }
+    .stock-photo img { aspect-ratio: 4 / 3; }
+    .stock-badge {
+      position: static;
+      border-radius: 0;
+      border: none;
+      border-top: 1px solid var(--border-dark);
+      background: var(--surface);
+      padding: 14px 16px;
+    }
+    .metrics-row { gap: 8px; }
+    .metric-box strong { font-size: 22px; }
+    .cta-wrap { padding: 48px 18px 0; }
+    footer { margin-top: 48px; padding: 48px 18px 28px; }
+    .footer-grid { gap: 28px; }
   }
 </style>
 </head>
@@ -712,6 +802,10 @@
 
 <header class="hero">
   <div class="hero-inner">
+    <div class="hero-mobile-media">
+      <img src="../assets/repuestos-hero.jpg" alt="Repuestos de frenos, filtros y bujías en Total Repuestos LMGV">
+      <span class="hero-mobile-tag">C.C. OPS · Local L-47</span>
+    </div>
     <div class="hero-copy">
       <div class="eyebrow">C.C. OPS · San Antonio de los Altos</div>
       <h1>¿Tu carro parado? Recibe precio y stock exacto <span>sin dar vueltas.</span></h1>
@@ -723,9 +817,9 @@
         <a href="#lineas" class="btn btn-outline-light">Ver líneas disponibles</a>
       </div>
       <div class="hero-stats">
-        <div><strong>Ford &amp; Hyundai</strong>Especialistas + multimarca</div>
-        <div><strong>C.C. OPS · Local L-47</strong>Al lado de Movistar</div>
-        <div><strong>Lun – Sáb</strong>Retiro inmediato en tienda</div>
+        <div><strong>Ford / Hyundai</strong>+ Multimarca</div>
+        <div><strong>C.C. OPS</strong>Local L-47</div>
+        <div><strong>Lun – Sáb</strong>Retiro hoy</div>
       </div>
     </div>
   </div>

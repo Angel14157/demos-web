@@ -150,6 +150,7 @@
     padding: 68px 24px;
   }
   .hero-copy { max-width: 535px; }
+  .hero-mobile-media { display: none; }
   .eyebrow {
     font-size: 12px;
     font-weight: 800;
@@ -867,25 +868,113 @@
   @media (max-width: 900px) {
     .hero {
       min-height: auto;
-      background:
-        linear-gradient(180deg, rgba(250,248,245,0.92) 0%, rgba(250,248,245,0.97) 100%),
-        url('../assets/ecodent-hero.jpg') center / cover no-repeat;
+      background: var(--cream);
     }
-    .bento, .split-grid, .booking-grid, .reviews-grid, .faq-layout, .footer-grid {
+    .hero-inner { padding: 26px 20px 44px; }
+    .hero-copy { max-width: 100%; }
+    .hero-mobile-media {
+      display: block;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 38px rgba(23,23,23,0.1);
+      border: 1px solid var(--border);
+    }
+    .hero-mobile-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 86% 22%;
+      display: block;
+    }
+    .hero-mobile-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--sage-deep);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .bento, .split-grid, .booking-grid, .faq-layout, .footer-grid {
       grid-template-columns: 1fr;
+    }
+    .reviews-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .reviews-grid::-webkit-scrollbar { display: none; }
+    .review-card {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
     }
     .nav-links a:not(.btn-cta) { display: none; }
     .row-2 { grid-template-columns: 1fr; }
-    .cta-band { padding: 36px 26px; }
+    .cta-band { padding: 34px 24px; }
+    .cta-band .btn-cta { width: 100%; }
     .wa-fab span { display: none; }
-    .wa-fab { padding: 14px; }
+    .wa-fab { padding: 13px; right: 16px; bottom: 16px; }
   }
-  @media (max-width: 520px) {
-    .nav-inner { padding: 11px 16px; gap: 10px; }
-    .brand { font-size: 16px; white-space: nowrap; }
-    .nav-links .btn-cta { padding: 9px 13px !important; font-size: 12.5px !important; white-space: nowrap; }
-    .hero-proof { gap: 10px; }
-    .hero-proof strong { font-size: 15.5px; line-height: 1.2; margin-bottom: 2px; }
+  @media (max-width: 560px) {
+    .demo-bar { font-size: 11px; padding: 6px 12px; line-height: 1.35; }
+    .nav-inner { padding: 10px 16px; gap: 10px; }
+    .brand { font-size: 17px; white-space: nowrap; }
+    .brand-mark { width: 30px; height: 30px; font-size: 14px; border-radius: 8px; }
+    .nav-links .btn-cta { padding: 8px 13px !important; font-size: 12.5px !important; white-space: nowrap; border-radius: 10px; }
+    section { padding: 54px 18px; }
+    .sec-head { margin-bottom: 26px; gap: 10px; }
+    h1 { font-size: 30px; line-height: 1.1; margin-bottom: 14px; }
+    .hero-lead { font-size: 15px; margin-bottom: 20px; }
+    .hero-actions { flex-direction: column; gap: 10px; margin-bottom: 22px; }
+    .hero-actions .btn-cta { width: 100%; padding: 14px 18px; font-size: 15px; }
+    .hero-proof {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 16px;
+    }
+    .hero-proof > div {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 10px;
+      font-size: 11.5px;
+      line-height: 1.3;
+    }
+    .hero-proof strong { font-size: 14px; margin-bottom: 3px; line-height: 1.15; }
+    .bento-feature { padding: 26px 22px; border-radius: 20px; }
+    .bento-feature h3 { font-size: 21px; }
+    .bento-card { padding: 22px 20px; border-radius: 18px; }
+    .bento-card h3 { font-size: 18px; }
+    .card-top { gap: 12px; }
+    .card-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .photo-frame { aspect-ratio: auto; border-radius: 20px; background: var(--sand); }
+    .photo-frame img { aspect-ratio: 4 / 3; }
+    .photo-caption {
+      position: static;
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--sand);
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .metrics-row { gap: 8px; }
+    .metric-box strong { font-size: 22px; }
+    .form-card { padding: 22px 18px; border-radius: 20px; }
+    .wa-phone { padding: 16px; border-radius: 22px; border-width: 4px; }
+    .cta-band-wrap { padding: 48px 18px 0; }
+    footer { margin-top: 48px; padding: 48px 18px 28px; }
+    .footer-grid { gap: 28px; }
   }
 </style>
 </head>
@@ -910,6 +999,10 @@
 
 <header class="hero">
   <div class="hero-inner">
+    <div class="hero-mobile-media">
+      <img src="../assets/ecodent-hero.jpg" alt="Paciente sonriente en Ecodent San Antonio de los Altos">
+      <span class="hero-mobile-tag">C.C. La Colina · Local C207</span>
+    </div>
     <div class="hero-copy">
       <div class="eyebrow">C.C. La Colina · San Antonio de los Altos</div>
       <h1>Deja de postergar tu cita dental por <span>falta de tiempo</span> o incertidumbre.</h1>
@@ -921,9 +1014,9 @@
         <a href="#soluciones" class="btn-cta btn-ghost">Ver tratamientos principales</a>
       </div>
       <div class="hero-proof">
-        <div><strong>8 Especialidades</strong>Todo en un solo lugar</div>
-        <div><strong>Lun – Sáb</strong>Horarios amplios en La Colina</div>
-        <div><strong>30 seg</strong>Confirmación vía WhatsApp</div>
+        <div><strong>8 Áreas</strong>En un solo lugar</div>
+        <div><strong>Lun – Sáb</strong>C.C. La Colina</div>
+        <div><strong>30 seg</strong>Cita por WhatsApp</div>
       </div>
     </div>
   </div>
@@ -1097,7 +1190,7 @@
         <div class="sec-kicker">Agenda rápida</div>
         <h2 class="sec-title">Confirma tu hora directo con recepción</h2>
       </div>
-      <p class="sec-sub">Elige tu motivo y mira a la derecha cómo llega tu mensaje ordenado al WhatsApp de Ecodent.</p>
+      <p class="sec-sub">Elige tu motivo y mira cómo llega tu mensaje ordenado al WhatsApp de Ecodent.</p>
     </div>
 
     <div class="booking-grid reveal">
